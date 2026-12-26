@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MD SIGNAL — L'intelligence des opportunités</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0F172A">
+</head>
+<body>
+  <div id="app">
+    <!-- BARRE D'ENTÊTE -->
+    <header class="header">
+      <div class="brand">
+        <span class="logo">⚡ MD SIGNAL</span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-share-wa" class="btn-sm btn-whatsapp">📱 Partager sur WhatsApp</button>
+        <span id="user-status-tag" class="badge badge-free">GRATUIT</span>
+      </div>
+    </header>
+
+    <!-- NAVIGATION PRINCIPALE -->
+    <nav class="nav-bar">
+      <button class="nav-item active" data-tab="tab-home">💡 Accueil & Alertes</button>
+      <button class="nav-item" data-tab="tab-premium">👑 Espace Premium</button>
+      <button class="nav-item" data-tab="tab-sub">💳 Abonnement</button>
+      <button class="nav-item" data-tab="tab-profile">👤 Profil</button>
+      <button class="nav-item" data-tab="tab-admin">🔐 Admin</button>
+    </nav>
+
+    <!-- ONGLET 1 : ACCUEIL & SIGNAUX GRATUITS -->
+    <main id="tab-home" class="tab-content active">
+      <div class="banner">
+        <h2>Marchés & Opportunités (Afrique Francophone)</h2>
+        <p>Mise à jour quotidienne automatique des opportunités publiques.</p>
+        <button id="btn-enable-notify" class="btn-primary">🔔 Activer les Alertes Automatiques</button>
+      </div>
+
+      <div class="section-title">
+        <h3>Aperçu Gratuit du Jour</h3>
+      </div>
+      <div id="free-signals-list" class="feed">
+        <!-- Rempli dynamiquement -->
+      </div>
+    </main>
+
+    <!-- ONGLET 2 : ESPACE PREMIUM (RÉSERVÉ AUX ABONNÉS) -->
+    <main id="tab-premium" class="tab-content">
+      <div id="premium-locked-view" class="card card-locked">
+        <div class="lock-icon">🔒</div>
+        <h2>Espace Réservé aux Abonnés Premium</h2>
+        <p>Accédez aux détails complets des marchés, financements, cahiers des charges et contacts directs.</p>
+        <button class="btn-gold" onclick="switchTab('tab-sub')">Activer mon Abonnement</button>
+      </div>
+
+      <div id="premium-unlocked-view" class="hidden">
+        <div class="card card-premium-welcome">
+          <h2>⭐ Espace Premium Déverrouillé</h2>
+          <p>Toutes les opportunités vérifiées et les alertes de la journée.</p>
+        </div>
+        <div id="premium-signals-list" class="feed">
+          <!-- Signaux complets -->
+        </div>
+      </div>
+    </main>
+
+    <!-- ONGLET 3 : ABONNEMENT -->
+    <main id="tab-sub" class="tab-content">
+      <div class="card">
+        <h2>Abonnement MD SIGNAL</h2>
+        <p class="subtitle">Payez par Wave / Omoney / Transfert au <strong>77856677</strong> puis validez ci-dessous.</p>
+        
+        <div class="pricing-grid">
+          <div class="price-card" onclick="selectPlan('semaine', 5000)">
+            <h4>Semaine</h4>
+            <div class="price">5 000 FCFA</div>
+            <span>7 jours d'accès complet</span>
+          </div>
+          <div class="price-card popular" onclick="selectPlan('mois', 10000)">
+            <span class="tag">Recommandé</span>
+            <h4>Mois</h4>
+            <div class="price">10 000 FCFA</div>
+            <span>30 jours d'accès complet</span>
+          </div>
+          <div class="price-card" onclick="selectPlan('annee', 25000)">
+            <h4>Année</h4>
+            <div class="price">25 000 FCFA</div>
+            <span>365 jours d'accès complet</span>
+          </div>
+        </div>
+
+        <form id="form-sub" class="sub-form">
+          <h3>Confirmer mon Paiement</h3>
+          <p class="muted">Numéro de dépôt : <strong>77856677</strong></p>
+          
+          <label>Plan choisi :</label>
+          <input type="text" id="sub-plan-selected" readonly value="mois - 10 000 FCFA">
+          
+          <label>Votre Numéro de Téléphone (Paiement) :</label>
+          <input type="tel" id="sub-phone" placeholder="Ex: 77XXXXXXX" required>
+
+          <label>Référence / Transaction de paiement :</label>
+          <input type="text" id="sub-ref" placeholder="Ex: TX12345678" required>
+
+          <button type="submit" class="btn-primary">Envoyer pour Validation</button>
+        </form>
+      </div>
+    </main>
+
+    <!-- ONGLET 4 : PROFIL & INSCRIPTION -->
+    <main id="tab-profile" class="tab-content">
+      <div id="auth-box" class="card">
+        <h2>Créer un Compte / Connexion</h2>
+        <form id="form-auth">
+          <label>Nom complet :</label>
+          <input type="text" id="user-name" placeholder="Votre nom" required>
+          
+          <label>Email :</label>
+          <input type="email" id="user-email" placeholder="votre@email.com" required>
+
+          <label>Téléphone :</label>
+          <input type="tel" id="user-tel" placeholder="770000000" required>
+          
+          <label>Mot de passe :</label>
+          <input type="password" id="user-pass" required>
+
+          <button type="submit" class="btn-primary">S'inscrire / Se connecter</button>
+        </form>
+      </div>
+
+      <div id="profile-box" class="card hidden">
+        <h2>Mon Profil</h2>
+        <div class="profile-info">
+          <p><strong>Nom :</strong> <span id="prof-name"></span></p>
+          <p><strong>Email :</strong> <span id="prof-email"></span></p>
+          <p><strong>Téléphone :</strong> <span id="prof-phone"></span></p>
+          <p><strong>Statut d'Abonnement :</strong> <span id="prof-sub-status" class="badge">Non Abonné</span></p>
+        </div>
+        <button id="btn-logout" class="btn-danger">Se déconnecter</button>
+      </div>
+    </main>
+
+    <!-- ONGLET 5 : ESPACE ADMINISTRATEUR SÉCURISÉ -->
+    <main id="tab-admin" class="tab-content">
+      <div id="admin-login-box" class="card">
+        <h2>🔐 Accès Administrateur</h2>
+        <form id="form-admin-login">
+          <label>Mot de passe Secret Admin :</label>
+          <input type="password" id="admin-pass-input" placeholder="Code secret" required>
+          <button type="submit" class="btn-primary">Déverrouiller l'Espace Admin</button>
+        </form>
+      </div>
+
+      <div id="admin-dashboard" class="hidden">
+        <div class="card card-admin-header">
+          <h2>Tableau de Bord Administrateur (Numéro 77856677)</h2>
+          <div class="admin-settings">
+            <button id="btn-change-admin-pass" class="btn-sm btn-secondary">Modifier mon Mot de Passe Admin</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Demandes d'Abonnement à Valider</h3>
+          <div id="admin-pending-subs">
+            <!-- Liste des paiements soumis -->
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Tous les Utilisateurs Inscrits</h3>
+          <div id="admin-users-list">
+            <!-- Liste des comptes -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
