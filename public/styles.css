@@ -1,0 +1,70 @@
+:root {
+  --bg-deep: #0F172A;
+  --bg-card: #1E293B;
+  --border: #334155;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --primary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --gold: #F59E0B;
+  --gold-bg: rgba(245, 158, 11, 0.15);
+  --success: #10B981;
+  --danger: #EF4444;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background: var(--bg-deep); color: var(--text-main); font-size: 14px; padding-bottom: 30px; }
+
+/* HEADER */
+.header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--bg-card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+.brand .logo { font-weight: 800; font-size: 16px; color: var(--text-main); }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+.btn-whatsapp { background: #25D366; color: white; border: none; padding: 6px 10px; border-radius: 6px; font-weight: 600; font-size: 11px; cursor: pointer; }
+
+/* NAVIGATION */
+.nav-bar { display: flex; overflow-x: auto; background: var(--bg-card); border-bottom: 1px solid var(--border); }
+.nav-item { flex: 0 0 auto; padding: 12px 14px; background: none; border: none; color: var(--text-muted); font-weight: 600; font-size: 12px; cursor: pointer; }
+.nav-item.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+
+/* CONTENU & ONGLETS */
+.tab-content { display: none; padding: 16px; max-width: 600px; margin: 0 auto; }
+.tab-content.active { display: block; }
+.hidden { display: none !important; }
+
+/* CARTES & BANIÈRES */
+.banner { background: linear-gradient(135deg, #1E293B, #0F172A); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: center; margin-bottom: 16px; }
+.banner h2 { font-size: 16px; margin-bottom: 6px; }
+.banner p { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.card-locked { text-align: center; padding: 30px 16px; }
+.lock-icon { font-size: 36px; margin-bottom: 10px; }
+.card-premium-welcome { background: var(--gold-bg); border-color: var(--gold); }
+
+/* GRILLE DE PRIX */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+.price-card { background: var(--bg-deep); border: 1px solid var(--border); border-radius: 8px; padding: 12px 6px; text-align: center; cursor: pointer; position: relative; }
+.price-card.popular { border-color: var(--gold); background: var(--gold-bg); }
+.price-card .tag { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); background: var(--gold); color: black; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 10px; }
+.price-card h4 { font-size: 12px; margin-bottom: 4px; }
+.price-card .price { font-size: 13px; font-weight: 800; color: var(--gold); }
+.price-card span { font-size: 9px; color: var(--text-muted); }
+
+/* FORMULAIRES & BOUTONS */
+form { display: flex; flex-direction: column; gap: 10px; }
+label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+input { width: 100%; padding: 10px; background: var(--bg-deep); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-size: 13px; }
+.btn-primary { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+.btn-gold { background: var(--gold); color: black; border: none; padding: 12px; border-radius: 6px; font-weight: 800; cursor: pointer; width: 100%; }
+.btn-danger { background: var(--danger); color: white; border: none; padding: 10px; border-radius: 6px; font-weight: 600; width: 100%; margin-top: 10px; }
+.btn-secondary { background: var(--border); color: var(--text-main); border: none; padding: 8px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; }
+
+/* BADGES & FLUX */
+.badge { padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; }
+.badge-free { background: var(--border); color: var(--text-muted); }
+.badge-active { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+.badge-pending { background: rgba(245, 158, 11, 0.2); color: var(--gold); }
+
+.feed-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+.feed-item h4 { font-size: 13px; margin-bottom: 4px; }
+.feed-item p { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
